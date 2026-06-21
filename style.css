@@ -1,0 +1,296 @@
+/* Globales Design im eleganten, dunklen Gaming-Stil */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0b0d;
+    color: #e0e0e6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Views ein- und ausblenden */
+.view {
+    display: none;
+}
+.view.active {
+    display: block;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header-Styling */
+.main-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 10px;
+}
+
+.main-header h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 2.5rem;
+    color: #d4af37;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #a0a0aa;
+    font-size: 1.1rem;
+}
+
+/* Interaktiver Startbildschirm mit Titelbild */
+.image-map-container {
+    position: relative;
+    width: 100%;
+    border: 3px solid #1a1a24;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    overflow: hidden;
+    background-color: #121216;
+}
+
+.responsive-bg-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Präzise 3x2 Grid-Overlay passend zum Bildlayout */
+.selection-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+}
+
+.role-hotspot {
+    position: relative;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.25s ease-in-out;
+}
+
+/* Visuelles Feedback beim Hover über eine Bild-Rolle */
+.role-hotspot:hover {
+    border: 2px solid #d4af37;
+    background-color: rgba(212, 175, 55, 0.08);
+    box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.15);
+}
+
+.role-indicator {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(11, 11, 13, 0.85);
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #d4af37;
+    color: #fcf6ba;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.role-hotspot:hover .role-indicator {
+    opacity: 1;
+}
+
+/* Roadmap Ansicht Header */
+.roadmap-header {
+    background-color: #14141a;
+    border: 1px solid #23232f;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.role-title-container h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: #d4af37;
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+}
+
+#active-role-desc {
+    color: #9090a0;
+    font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn-secondary {
+    background: #1f1f2e;
+    color: #e0e0e6;
+    border: 1px solid #3a3a4f;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+.btn-secondary:hover {
+    background: #2a2a3d;
+    border-color: #d4af37;
+}
+
+.btn-danger {
+    background: #2b1414;
+    color: #ff8080;
+    border: 1px solid #552222;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+.btn-danger:hover {
+    background: #441a1a;
+    border-color: #ff4d4d;
+}
+
+/* Fortschrittsbalken */
+.progress-container {
+    min-width: 200px;
+}
+.progress-text {
+    font-size: 0.9rem;
+    color: #a0a0aa;
+    display: block;
+    margin-bottom: 6px;
+}
+.progress-bar-bg {
+    background: #22222b;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #30303f;
+}
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #aa7c11, #d4af37);
+    box-shadow: 0 0 8px #d4af37;
+    transition: width 0.4s ease;
+}
+
+/* Roadmap Grid */
+.instruction-text {
+    text-align: center;
+    color: #a0a0aa;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+/* Achievement-Karten Design */
+.skill-card {
+    background-color: #141419;
+    border: 2px solid #22222e;
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.skill-card:hover {
+    transform: translateY(-2px);
+    border-color: #333344;
+}
+
+.skill-card h3 {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 0.85rem;
+    color: #9090a0;
+    line-height: 1.4;
+}
+
+/* Auflade-Indikator beim gedrückt halten */
+.skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 5px;
+    background: linear-gradient(90deg, #b38728, #fcf6ba);
+    transition: width 0s linear;
+}
+
+.skill-card.is-pressing::before {
+    width: 100%;
+    transition: width var(--press-duration, 1.2s) linear;
+}
+
+/* GOLDEN STATUS (Freigeschaltet) */
+.skill-card.unlocked {
+    background: linear-gradient(145deg, #1c180e, #141419);
+    border-color: #b38728;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.15), inset 0 0 10px rgba(212, 175, 55, 0.05);
+}
+
+.skill-card.unlocked h3 {
+    color: #fcf6ba;
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.4);
+}
+
+.skill-card.unlocked::after {
+    content: '🏆';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+.main-footer, .roadmap-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    color: #555566;
+    font-size: 0.85rem;
+}
+.roadmap-footer {
+    border-top: 1px solid #1a1a24;
+}

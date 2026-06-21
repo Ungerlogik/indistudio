@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vom Gamer zum Developer - Projektwoche</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- STARTSEITE: ROLLENAUSWAHL -->
+        <section id="selection-view" class="view active">
+            <header class="main-header">
+                <h1>Vom Gamer zum Developer</h1>
+                <p class="subtitle">Wähle deine Rolle und starte deine Roadmap in das Game Development Studio</p>
+            </header>
+            
+            <div class="image-map-container">
+                <!-- Das hochgeladene Titelbild dient als Hintergrund -->
+                <img src="Titelbild.png" alt="Avalon Games Rollenauswahl" class="responsive-bg-img">
+                
+                <!-- Interaktives Grid-Overlay über das Titelbild -->
+                <div class="selection-grid">
+                    <div class="role-hotspot" data-role="juniorDev" title="Junior Developer">
+                        <span class="role-indicator">Junior Dev</span>
+                    </div>
+                    <div class="role-hotspot" data-role="grafiker" title="Grafiker">
+                        <span class="role-indicator">Grafiker</span>
+                    </div>
+                    <div class="role-hotspot" data-role="gimp" title="GIMP Spezialist">
+                        <span class="role-indicator">GIMP Profi</span>
+                    </div>
+                    <div class="role-hotspot" data-role="seniorDev" title="Senior Developer">
+                        <span class="role-indicator">Senior Dev</span>
+                    </div>
+                    <div class="role-hotspot" data-role="sound" title="Sound Designer">
+                        <span class="role-indicator">Sound</span>
+                    </div>
+                    <div class="role-hotspot" data-role="gameDesign" title="Game Designer">
+                        <span class="role-indicator">Game Design</span>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="main-footer">
+                <p>&copy; 2026 Projektwoche Dashboard &bull; Lokal & datenschutzfreundlich gehostet</p>
+            </footer>
+        </section>
+
+        <!-- ROADMAP / SKILL-TREE ANSICHT -->
+        <section id="roadmap-view" class="view">
+            <header class="roadmap-header">
+                <button id="btn-back" class="btn-secondary">&larr; Zurück zur Auswahl</button>
+                <div class="role-title-container">
+                    <h2 id="active-role-title">Rollen-Roadmap</h2>
+                    <p id="active-role-desc">Erreiche Meilensteine, um deine Fähigkeiten freizuschalten.</p>
+                </div>
+                <div class="progress-container">
+                    <span class="progress-text">Fortschritt: <strong id="progress-percent">0%</strong></span>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="roadmap-content">
+                <p class="instruction-text">💡 <em>Halte die Maustaste auf einem Meilenstein gedrückt, um ihn freizuschalten (Golden zu färben).</em></p>
+                
+                <!-- Hier werden die Achievements dynamisch gerendert -->
+                <div id="achievements-tree" class="achievements-grid"></div>
+            </main>
+
+            <footer class="roadmap-footer">
+                <button id="btn-reset-role" class="btn-danger">Rolle zurücksetzen</button>
+            </footer>
+        </section>
+        
+    </div>
+
+    <!-- JavaScript-Dateien für modulare Datenstrukturen -->
+    <script src="juniorDev.js"></script>
+    <script src="gimp.js"></script>
+    <script src="grafiker.js"></script>
+    <script src="seniorDev.js"></script>
+    <script src="sound.js"></script>
+    <script src="gameDesign.js"></script>
+    <!-- Hauptanwendungslogik -->
+    <script src="app.js"></script>
+</body>
+</html>
